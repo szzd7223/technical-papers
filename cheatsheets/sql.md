@@ -451,6 +451,11 @@ EXTRACT(MONTH FROM order_date);
 EXTRACT(YEAR FROM order_date);
 ```
 
+2. TO_CHAR
+```sql
+TO_CHAR(Date, 'YYYY-MM')
+```
+
 ## SQL String functions
 
 ### 1. CONCAT()
@@ -517,6 +522,19 @@ test_db=# SELECT SUBSTRING('John Doe', 3, 4) AS name;
 ------
  hn D
 (1 row)
+```
+
+### `~` Operator (Regular Expression Matching)
+
+- Used in PostgreSQL to match text against a regular expression (regex).
+- Returns `TRUE` if the text matches the pattern.
+- Case-sensitive.
+
+**Syntax:**
+```sql
+SELECT column_name
+FROM table_name
+WHERE column_name ~ 'regex_pattern';
 ```
 
 ## References
