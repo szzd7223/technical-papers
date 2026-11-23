@@ -9,3 +9,5 @@
 8. [Python Strings](cheatsheets/python_strings.md)
 9. [SQL](cheatsheets/sql.md)
 10. [SQL Theory](cheatsheets/sql_theory.md)
+11. [HTML Cheatsheet](cheatsheets/html_cheatsheet.md)
+12. [CSS Cheatsheet](cheatsheets/css_cheatsheet.md)
