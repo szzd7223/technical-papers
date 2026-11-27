@@ -369,3 +369,8 @@ input:focus {
     }
 }
 ```
+
+## References
+1. [Learn CSS Box Model In 8 Minutes - Web Dev Simplified](https://www.youtube.com/watch?v=rIO5326FgPE)
+2. [Learn CSS Flexbox in 20 Minutes (Course) - Coding2Go](https://www.youtube.com/watch?v=wsTv9y931o8)
+3. [CSS Grid Course - The Only Grid Tutorial You'll Ever Need! - Coding2Go](https://www.youtube.com/watch?v=JYfiaSKeYhE)

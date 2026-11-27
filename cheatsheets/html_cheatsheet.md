@@ -198,3 +198,7 @@
 - Attributes provide additional information about elements.
 - Semantic HTML gives meaning to page structure.
 - HTML is NOT a programming language.
+
+## References
+1. [htmlcheatsheet.com](https://htmlcheatsheet.com/)
+2. [HTML and CSS Shay Howe](https://learn.shayhowe.com/)
