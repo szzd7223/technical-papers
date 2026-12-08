@@ -29,7 +29,7 @@ try {
 - **Prevents application crashes:** Keeps the rest of your program running instead of halting completely.
 - **Graceful fallback:** Lets you show a helpful message to the user or return a safe default value.
 - **Debugging and logging:** Gives you access to the `error` object so you can log what went wrong and where.
-- **Warning — Never swallow errors silently:** An empty `catch (error) {}` hides bugs and makes debugging much harder. Always log or handle the error meaningfully.
+- **Warning (Never swallow errors silently):** An empty `catch (error) {}` hides bugs and makes debugging much harder. Always log or handle the error meaningfully.
 
 ```javascript
 function getUsername(jsonString) {
@@ -82,7 +82,7 @@ try {
 
 ### `throw "Error message here"` (Avoid)
 - Throws a plain string primitive, **not** an `Error` object.
-- **No stack trace** — you won't know which file or line caused the error.
+- **No stack trace:** you won't know which file or line caused the error.
 - Breaks code that expects `error.message` (reading `"Error message".message` returns `undefined`).
 
 ```javascript
@@ -111,9 +111,9 @@ try {
 > **Practice tip:** Practice reading error messages and tracing stack traces daily for 2 weeks with different examples. This is one of the highest-leverage debugging skills.
 
 When an error occurs, JavaScript prints three key pieces of information:
-1. **Error Type** (e.g., `TypeError`, `ReferenceError`, `SyntaxError`) — tells you *what kind* of mistake happened.
-2. **Error Message** — explains *why* it failed.
-3. **Stack Trace** — shows the **call chain** from where the error happened (top) back to where it was called (bottom), with `file:line:column`.
+1. **Error Type** (e.g., `TypeError`, `ReferenceError`, `SyntaxError`): tells you *what kind* of mistake happened.
+2. **Error Message**: explains *why* it failed.
+3. **Stack Trace**: shows the **call chain** from where the error happened (top) back to where it was called (bottom), with `file:line:column`.
 
 ### Example Code & Stack Trace
 ```javascript
@@ -142,10 +142,10 @@ TypeError: Cannot read properties of undefined (reading 'email')
    - `TypeError`: You tried to access a property on a non-object (`undefined`).
    - `Cannot read properties of undefined (reading 'email')`: Specifically, `user` was `undefined` when `.email` was accessed.
 2. **Look at the top frame of the stack trace:**
-   - `at getUserEmail (app.js:2:15)` — the crash happened on **line 2** inside `getUserEmail`.
+   - `at getUserEmail (app.js:2:15)`: the crash happened on **line 2** inside `getUserEmail`.
 3. **Follow the frames downward to find the root cause:**
-   - `at processOrder (app.js:6:17)` — `getUserEmail` was called on **line 6** with `order.customer`.
-   - `at Object.<anonymous> (app.js:10:1)` — `processOrder` was called on **line 10** with `{ id: 101 }`, which is missing `customer`.
+   - `at processOrder (app.js:6:17)`: `getUserEmail` was called on **line 6** with `order.customer`.
+   - `at Object.<anonymous> (app.js:10:1)`: `processOrder` was called on **line 10** with `{ id: 101 }`, which is missing `customer`.
 4. **Fix the root cause:** Either pass `customer` or validate `order.customer` before accessing `.email`.
 
 ### Common Built-in Error Types

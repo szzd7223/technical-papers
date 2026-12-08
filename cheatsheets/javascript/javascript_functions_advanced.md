@@ -50,7 +50,7 @@ person.arrowMethod();
 ---
 
 ## 3. Passing Functions to Other Functions (Callbacks)
-- In JavaScript, functions are **first-class citizens** — they can be stored in variables, passed as arguments, and returned from other functions.
+- In JavaScript, functions are **first-class citizens**: they can be stored in variables, passed as arguments, and returned from other functions.
 - A function passed into another function to be **invoked on demand** (later or conditionally) is called a **callback function**.
 - A function that accepts or returns another function is called a **higher-order function**.
 
@@ -105,7 +105,7 @@ const double = (n) => n * 2;
 
 ## 5. Variable Number of Arguments Passed to Functions
 
-### Rest Parameters (`...args`) — Modern & Recommended
+### Rest Parameters (`...args`) (Modern & Recommended)
 - Collects any number of remaining arguments into a **real Array**, so you can use `.map()`, `.reduce()`, `.filter()`, etc.
 - Must be the **last** parameter in the function definition.
 
@@ -118,7 +118,7 @@ console.log(sumAll(1, 2));          // 3
 console.log(sumAll(1, 2, 3, 4, 5)); // 15
 ```
 
-### `arguments` Object — Legacy
+### `arguments` Object (Legacy)
 - Available inside regular functions (not arrow functions).
 - It is **array-like**, not a true array (does not have `.map()` or `.reduce()` directly).
 

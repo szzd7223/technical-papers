@@ -254,7 +254,7 @@ console.log(discountedTotal); // 1350
 
 - **`forEach()`**
   - Use when you want to perform **side effects** (e.g., logging, saving to a database, updating the DOM) and **do not need a return value**.
-  - Avoid using `forEach` to build a new array by pushing into an empty array — use `map` or `filter` instead.
+  - Avoid using `forEach` to build a new array by pushing into an empty array; use `map` or `filter` instead.
 
 - **`map()`**
   - Use when you want to **transform every element** in an array into a new array of the **same length**.

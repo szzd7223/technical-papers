@@ -1,7 +1,7 @@
 # JavaScript Best Practices
 
 ## 1. Indentation and Formatting
-- Use **consistent indentation** (2 or 4 spaces per level — never mix tabs and spaces).
+- Use **consistent indentation** (2 or 4 spaces per level; never mix tabs and spaces).
 - Keep line lengths reasonable and use blank lines to separate logical blocks.
 - Use consistent semicolons and curly braces `{}` (even for single-line `if` statements) to prevent subtle bugs.
 
@@ -16,7 +16,7 @@ if (isLoggedIn) {
 
 ## 2. Variable Naming
 - Use **`camelCase`** for variables and functions (e.g., `userName`, `calculateTotal`).
-- Use **descriptive, meaningful names** — avoid single letters like `x`, `d`, or `temp` (except loop counters).
+- Use **descriptive, meaningful names**; avoid single letters like `x`, `d`, or `temp` (except loop counters).
 - Prefix **booleans** with `is`, `has`, `can`, or `should` (e.g., `isActive`, `hasPermission`).
 - Use **`UPPER_SNAKE_CASE`** for true configuration constants (e.g., `MAX_RETRIES = 3`).
 

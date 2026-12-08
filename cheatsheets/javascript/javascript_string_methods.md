@@ -1,7 +1,7 @@
 # String Utility Methods in Javascript
 
 - Strings in JavaScript are **primitive** and **immutable**.
-- **Important:** Because strings are immutable, **every string method is immutable** — none of them modify the original string; they always return a new string or value.
+- **Important:** Because strings are immutable, **every string method is immutable**: none of them modify the original string; they always return a new string or value.
 
 ---
 
