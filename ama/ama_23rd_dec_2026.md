@@ -1,4 +1,4 @@
-## AMA 23rd Nov, 2026
+## AMA 23rd Dec, 2026
 
 ### 1. Can Django work with databases other than SQLite3?
 
