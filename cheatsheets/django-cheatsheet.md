@@ -534,9 +534,11 @@ def create_order(request):
 Django by itself renders HTML templates. **Django REST Framework (DRF)** is the standard toolkit for building JSON REST APIs on top of Django.
 
 ### Setup
+
 ```bash
 pip install djangorestframework
 ```
+
 ```python
 # settings.py
 INSTALLED_APPS = [
@@ -548,6 +550,7 @@ INSTALLED_APPS = [
 ### Core Building Blocks
 
 1. **Serializers (`serializers.py`)**: Convert Django models/QuerySets into JSON (and validate incoming JSON back into Python/model instances).
+
 ```python
 from rest_framework import serializers
 from .models import Book
@@ -559,6 +562,7 @@ class BookSerializer(serializers.ModelSerializer):
 ```
 
 2. **Views (`views.py`)**: Handle API requests. Use `@api_view` for a simple function-based endpoint (or `ModelViewSet` for quick CRUD):
+
 ```python
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
@@ -573,6 +577,7 @@ def book_list(request):
 ```
 
 Or with a `ModelViewSet` + router for automatic CRUD:
+
 ```python
 from rest_framework import viewsets
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
@@ -586,6 +591,7 @@ class BookViewSet(viewsets.ModelViewSet):
 ```
 
 3. **Routers (`urls.py`)**: Automatically generate REST URLs (`GET/POST /books/`, `GET/PUT/PATCH/DELETE /books/<id>/`) for ViewSets:
+
 ```python
 from rest_framework.routers import DefaultRouter
 from .views import BookViewSet
@@ -597,7 +603,9 @@ urlpatterns = router.urls
 ```
 
 ### Authentication & Permissions (Quick Config)
+
 Configured globally in `settings.py` (or per-view via `permission_classes`):
+
 ```python
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
@@ -609,7 +617,8 @@ REST_FRAMEWORK = {
     ],
 }
 ```
-- **Model validators + serializer validation**: Unlike `Model.save()`, DRF's `serializer.is_valid(raise_exception=True)` *does* run field and model validators automatically before saving.
+
+- **Model validators + serializer validation**: Unlike `Model.save()`, DRF's `serializer.is_valid(raise_exception=True)` does run field and model validators automatically before saving.
 
 ---
 
