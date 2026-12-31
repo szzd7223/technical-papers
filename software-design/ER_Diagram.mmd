@@ -1,0 +1,130 @@
+erDiagram
+USER ||--|| PROFILE : has
+USER ||--o{ POST : creates
+USER ||--o{ EXPERIENCE : has
+USER ||--o{ EDUCATION : has
+USER ||--o{ PROJECT : has
+USER ||--o{ CONNECTION : participates
+
+    POST ||--o{ COMMENT : receives
+    USER ||--o{ COMMENT : writes
+
+    POST ||--o{ LIKE : receives
+    USER ||--o{ LIKE : gives
+
+    USER ||--o| RECRUITER : can_be
+    COMPANY ||--o{ RECRUITER : employs
+    RECRUITER ||--o{ JOB : posts
+    COMPANY ||--o{ JOB : offers
+
+    USER ||--o{ JOB_APPLICATION : submits
+    JOB ||--o{ JOB_APPLICATION : receives
+
+    USER {
+        uuid id PK
+        string name
+        string email
+        string password
+    }
+
+    PROFILE {
+        uuid id PK
+        uuid user_id FK
+        string headline
+        string about
+        string location
+        string profile_picture
+    }
+
+    POST {
+        uuid id PK
+        uuid user_id FK
+        string content
+        datetime created_at
+    }
+
+    EXPERIENCE {
+        uuid id PK
+        uuid user_id FK
+        string company
+        string position
+        date start_date
+        date end_date
+    }
+
+    EDUCATION {
+        uuid id PK
+        uuid user_id FK
+        string institution
+        string degree
+        date start_date
+        date end_date
+    }
+
+    PROJECT {
+        uuid id PK
+        uuid user_id FK
+        string title
+        string description
+        string project_url
+    }
+
+    CONNECTION {
+        uuid id PK
+        uuid user_id FK
+        uuid connected_user_id FK
+        string status
+    }
+
+    COMMENT {
+        uuid id PK
+        uuid post_id FK
+        uuid user_id FK
+        string content
+        datetime created_at
+    }
+
+    LIKE {
+        uuid id PK
+        uuid post_id FK
+        uuid user_id FK
+    }
+
+    RECRUITER {
+        uuid id PK
+        uuid user_id FK
+        uuid company_id FK
+        string designation
+    }
+
+    COMPANY {
+        uuid id PK
+        string name
+        string description
+        string website
+        string location
+        string industry
+    }
+
+    JOB {
+        uuid id PK
+        uuid recruiter_id FK
+        uuid company_id FK
+        string title
+        string description
+        string location
+        string employment_type
+        string experience_level
+        datetime created_at
+        date deadline
+    }
+
+    JOB_APPLICATION {
+        uuid id PK
+        uuid user_id FK
+        uuid job_id FK
+        string resume
+        string cover_letter
+        string status
+        datetime applied_at
+    }
